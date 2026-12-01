@@ -38,7 +38,6 @@ The `await` keyword is not limited to working with tasks; it can work with any k
 
 [↑ Await anything](https://devblogs.microsoft.com/pfxteam/await-anything/).
 
-
 ## `async void`
 
 The problem with calling `async void` is that you don't even get the task back. You have no way of knowing when the function's task has completed. You can't `await` an `async void` function too.
