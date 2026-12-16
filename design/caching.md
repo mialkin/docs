@@ -58,9 +58,15 @@ The most common cache eviction policies:
 
 ## Caching strategy
 
+A **caching strategy** is the approach a system uses to coordinate its cache with the underlying data source.
+
+A caching strategy determines who loads data on a cache miss, how writes reach the data source, or when cached values are refreshed.
+
+For example, [cache-aside](#cache-aside) has the application load missing values and populate the cache. [Read-through](#read-through) gives that responsibility to the cache layer.
+
 ### Cache-aside
 
-**Cache-aside** is a caching strategy in which the **application** decides when to read from the cache, fetch from the data store, and populate the cache.
+**Cache-aside** or **lazy loading** is a [caching strategy](#caching-strategy) in which the **application** decides when to read from the cache, fetch from the data store, and populate the cache.
 
 1. The application checks the cache. On a **hit**, it returns the cached value
 2. On a **miss**, it fetches the value from the data store, caches it, and returns it
@@ -68,6 +74,10 @@ The most common cache eviction policies:
 On a write, a common approach is to commit the change to the data store, then invalidate the cached entry. The next read loads the updated value.
 
 ### Read-through
+
+**Read-through** is a [caching strategy](#caching-strategy) in which the application requests a value from the cache layer.
+
+On a hit, the cache layer returns the stored value. On a miss, it loads the value from the data store, caches it, and returns it. The cache layer handles that lookup automatically.
 
 ### Write-through
 
