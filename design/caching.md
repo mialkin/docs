@@ -8,6 +8,8 @@
   - [Cache invalidation](#cache-invalidation)
   - [Cache policy](#cache-policy)
   - [Cache eviction policy](#cache-eviction-policy)
+  - [Time to live](#time-to-live)
+  - [Change data capture](#change-data-capture)
   - [Caching strategy](#caching-strategy)
   - [Read strategies](#read-strategies)
     - [Cache-aside](#cache-aside)
@@ -47,6 +49,14 @@ The most common cache eviction policies:
 - The **least frequently used** or **LFU** evicts the entry with the lowest access frequency, typically estimated from access counts
 - **The first in, first out** or **FIFO** policy evicts the entry inserted earliest, regardless of when or how often it was accessed
 - The **random** policy evicts an entry chosen at random
+
+## Time to live
+
+**Time to live** or **TTL** is the duration for which a cached entry can be served before it expires.
+
+## Change data capture
+
+**Change data capture** or **CDC** is a mechanism that detects changes in a data source and makes them available as events. A cache can use those events to update or remove affected entries.
 
 ## Caching strategy
 
