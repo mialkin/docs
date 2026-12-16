@@ -9,7 +9,9 @@
   - [Cache policy](#cache-policy)
   - [Cache eviction policy](#cache-eviction-policy)
   - [Time to live](#time-to-live)
+  - [TTL jittering](#ttl-jittering)
   - [Change data capture](#change-data-capture)
+  - [Cache stampede](#cache-stampede)
   - [Caching strategy](#caching-strategy)
     - [Cache-aside](#cache-aside)
     - [Read-through](#read-through)
@@ -52,9 +54,21 @@ The most common cache eviction policies:
 
 **Time to live** or **TTL** is the duration for which a cached entry can be served before it expires.
 
+## TTL jittering
+
+**TTL jittering** is the practice of adding a small random variation to each cache entry's time to live.
+
+It spreads out expirations so that entries cached around the same time are less likely to expire together and cause a spike in database queries.
+
 ## Change data capture
 
 **Change data capture** or **CDC** is a mechanism that detects changes in a data source and makes them available as events. A cache can use those events to update or remove affected entries.
+
+## Cache stampede
+
+A [↑ **cache stampede**](https://en.wikipedia.org/wiki/Cache_stampede) or **dog-piling** or the **thundering herd problem** is a cascading failure where a popular cached item expires or is evicted under heavy traffic, causing many concurrent requests to miss the cache and recompute the same expensive data at once.
+
+Example: a popular product's cached details expire just as 100 shoppers open its page. All 100 requests see a cache miss and query the database for the same product. With **request coalescing**, one request loads the value and the others share its result.
 
 ## Caching strategy
 
