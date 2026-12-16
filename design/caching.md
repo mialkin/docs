@@ -14,8 +14,8 @@
     - [Cache-aside](#cache-aside)
     - [Read-through](#read-through)
     - [Write-through](#write-through)
-    - [Write-around](#write-around)
     - [Write-behind](#write-behind)
+    - [Write-around](#write-around)
 
 ## Cache
 
@@ -92,10 +92,14 @@ When you combine [read-through](#read-through) and write-through for the same da
 
 The two strategies are independent. You can use read-through for reads while the application writes directly to the database and invalidates the affected cache entry after committing.
 
-### Write-around
-
 ### Write-behind
 
 **Write-behind** or **write-back** is a caching strategy in which the cache layer updates the cached value, queues the change, and reports success before the underlying data store confirms the write. A background process persists the change later.
 
 Example: a video app saves playback position frequently but persists only the latest queued position. Losing a few seconds of progress may be acceptable.
+
+### Write-around
+
+**Write-around** is a caching strategy in which the application writes directly to the data store, bypassing the cache. If an older version is cached, the application typically invalidates it after the write succeeds. The next read loads and caches the updated value.
+
+Example: an online store imports thousands of product updates directly into its database and invalidates the affected cache entries. Product details are cached again only when shoppers request them, so the import doesn’t fill the cache with products nobody views.
