@@ -11,10 +11,8 @@
   - [Time to live](#time-to-live)
   - [Change data capture](#change-data-capture)
   - [Caching strategy](#caching-strategy)
-  - [Read strategies](#read-strategies)
     - [Cache-aside](#cache-aside)
     - [Read-through](#read-through)
-  - [Write strategies](#write-strategies)
     - [Write-through](#write-through)
     - [Write-around](#write-around)
     - [Write-back (write-behind)](#write-back-write-behind)
@@ -60,13 +58,16 @@ The most common cache eviction policies:
 
 ## Caching strategy
 
-## Read strategies
-
 ### Cache-aside
 
-### Read-through
+**Cache-aside** is a caching strategy in which the **application** decides when to read from the cache, fetch from the data store, and populate the cache.
 
-## Write strategies
+1. The application checks the cache. On a **hit**, it returns the cached value
+2. On a **miss**, it fetches the value from the data store, caches it, and returns it
+
+On a write, a common approach is to commit the change to the data store, then invalidate the cached entry. The next read loads the updated value.
+
+### Read-through
 
 ### Write-through
 
