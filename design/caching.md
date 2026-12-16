@@ -73,6 +73,8 @@ For example, [cache-aside](#cache-aside) has the application load missing values
 
 On a write, a common approach is to commit the change to the data store, then invalidate the cached entry. The next read loads the updated value.
 
+Cache-aside is a common write strategy paired with [write-around](#write-around).
+
 ### Read-through
 
 **Read-through** is a [caching strategy](#caching-strategy) in which the application requests a value from the **cache layer**.
@@ -103,3 +105,5 @@ Example: a video app saves playback position frequently but persists only the la
 **Write-around** is a caching strategy in which the application writes directly to the data store, bypassing the cache. If an older version is cached, the application typically invalidates it after the write succeeds. The next read loads and caches the updated value.
 
 Example: an online store imports thousands of product updates directly into its database and invalidates the affected cache entries. Product details are cached again only when shoppers request them, so the import doesn’t fill the cache with products nobody views.
+
+Write-around is a common write strategy paired with [cache-aside](#cache-aside). The defining rule is that reads populate the cache. A write can remove an old entry, but it leaves populating the new value to the next read.
