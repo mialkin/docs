@@ -75,11 +75,22 @@ On a write, a common approach is to commit the change to the data store, then in
 
 ### Read-through
 
-**Read-through** is a [caching strategy](#caching-strategy) in which the application requests a value from the cache layer.
+**Read-through** is a [caching strategy](#caching-strategy) in which the application requests a value from the **cache layer**.
 
-On a hit, the cache layer returns the stored value. On a miss, it loads the value from the data store, caches it, and returns it. The cache layer handles that lookup automatically.
+1. On a **hit**, the cache layer returns the stored value
+2. On a **miss**, it loads the value from the data store, caches it, and returns it.
+
+The cache layer handles that lookup automatically.
 
 ### Write-through
+
+**Write-through** is a caching strategy in which the application sends writes to the **cache layer**.
+
+The cache layer updates both the underlying data store and the cached value before reporting success. The caller waits for the data-store write to complete.
+
+When you combine [read-through](#read-through) and write-through for the same data, the application uses the cache layer for both operations. The cache layer communicates with the underlying data store on the application’s behalf.
+
+The two strategies are independent. You can use read-through for reads while the application writes directly to the database and invalidates the affected cache entry after committing.
 
 ### Write-around
 
