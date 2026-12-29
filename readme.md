@@ -413,6 +413,7 @@
 - HTML/CSS, [`px`, `em`, `rem`](frontend/html-css.md#css), [shortcuts](frontend/html-css.md#shortcuts), [Figma](frontend/html-css.md#figma)
 - [ECMAScript, JavaScript, TypeScript](frontend/javascript.md)
 - [Node.js, React, Next.js](frontend/node-js.md)
+- [Notes from Refactoring UI book](frontend/refactoring-ui.md)
 
 ## Python
 
