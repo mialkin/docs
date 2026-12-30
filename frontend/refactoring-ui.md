@@ -26,6 +26,7 @@
   - [Not every link needs a color](#not-every-link-needs-a-color)
   - [Use letter-spacing effectively](#use-letter-spacing-effectively)
   - [Improving all-caps legibility](#improving-all-caps-legibility)
+  - [Ditch hex for HSL](#ditch-hex-for-hsl)
 
 ## Size isn’t everything
 
@@ -189,3 +190,15 @@ Lowercase letters have a lot of variety visually. Letters like _n_,_v_, and _e_ 
 All-caps text on the other hand isn’t so diverse. Since every letter is the same height, using the default letter-spacing often leads to text that is harder to read because there are fewer distinguishing characteristics between letters.
 
 For that reason, it often makes sense to increase the letter-spacing of all-caps text to improve readability:
+
+## Ditch hex for HSL
+
+Hex and RGB are the most common formats for representing color on the web, but they’re not the most useful. Using hex or RGB, colors that have a lot in common visually look nothing alike in code.
+
+HSL fixes this by representing colors using attributes the human-eye intuitively perceives: _hue_, _saturation_, and _lightness_.
+
+**Hue** is a color’s position on the color wheel — it’s the attribute of a color that lets us identify two colors as “blue” even if they aren’t identical. Hue is measured in degrees, where 0° is red, 120° is green, and 240° is blue.
+
+**Saturation** is how colorful or vivid a color looks. 0% saturation is grey (no color), and 100% saturation is vibrant and intense. Without saturation, hue is irrelevant — rotating the hue when saturation is 0% doesn’t actually change the color at all.
+
+**Lightness** is just what it sounds like — it measures how close a color is to black or to white. 0% lightness is pure black, 100% lightness is pure white, and 50% lightness is a pure color at the given hue.
